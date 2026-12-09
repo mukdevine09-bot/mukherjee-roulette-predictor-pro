@@ -1,0 +1,1 @@
+The supplied MUKHERJEE ROULETTE PREDICTOR letter-based logo is included as logo.png in www/ and Android app assets. The dashboard header now displays it. Use logo.png as the launcher-icon source when generating the signed Android APK in Android Studio.

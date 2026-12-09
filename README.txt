@@ -1,0 +1,1 @@
+Open index.html in a browser. The dashboard works offline after files are extracted. For Android, see ../ANDROID_BUILD.md.

@@ -1,0 +1,26 @@
+MUKHERJEE ROULETTE PREDICTOR - REFERENCE-MATCHED DASHBOARD UPDATE
+
+Dashboard:
+- Replaced the previous compact dashboard with the supplied navy/black and metallic-gold reference layout.
+- Added the decorative header crop from the user-provided reference image.
+- Preserved spin, win/loss, P/L, last-number, top-five inside, all-twelve outside, and pattern-signal areas.
+- All 12 outside categories are displayed in two columns; top three are highlighted.
+- Bracket Group, Bracket Close / Variation, False Break / Re-close, and Outside Breakout remain visible.
+- European 0-36 keypad, Undo, and Clear Session controls remain wired to the existing handlers.
+- Mobile portrait layout uses vertical scrolling to preserve readable tap targets and prevent clipping.
+
+Security:
+- Preserved the offline Admin PIN / User Access PIN setup and lock overlay.
+- Preserved owner-profile export/import functions.
+
+Validation:
+- JavaScript syntax checks: passed for both page scripts.
+- Existing pattern engine tests: passed (6 sequence tests).
+- Asset synchronization: checked for both Android module asset folders.
+- Android portrait manifest: checked.
+- Android APK compilation/device test: not run; Android SDK/Gradle wrapper is not available in this workspace.
+
+Important:
+- This ZIP contains the Android project source, not a compiled APK.
+- Offline PIN protection remains local/device-level and is not tamper-proof DRM.
+- Historical pattern counts are descriptive and do not establish roulette odds or a guaranteed prediction edge.

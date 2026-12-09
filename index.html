@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#030910">
+<title>MUKHERJEE ROULETTE PREDICTOR</title>
+<style>
+:root{--bg:#030910;--panel:#071725;--panel2:#0b2031;--line:#a87932;--gold:#ffd36b;--gold2:#ffb72d;--red:#e51d32;--green:#09d75a;--muted:#9aafc3;--white:#f7f9fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#02060b;scroll-behavior:smooth}
+body{margin:0 auto;width:100%;max-width:430px;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#183048 0,#06111d 42%,#02070d 100%);color:var(--white);font:13px system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden;padding-bottom:78px}
+button{font:inherit;cursor:pointer}
+header{height:auto;min-height:0;padding:0;display:block;position:relative;top:auto;border:0;background:#030910}
+.header-banner{display:block;width:100%;height:auto;aspect-ratio:1024/224;object-fit:cover}
+main{width:100%;max-width:430px;margin:0 auto;padding:5px 6px 16px;display:grid;gap:6px}
+.hero{display:none}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border:1px solid #6d542f;border-radius:12px;background:linear-gradient(140deg,#071b29,#02080e);box-shadow:0 0 9px #00b7d522}
+.metric{min-width:0;padding:7px 3px 6px;text-align:center;border-radius:10px;border:1px solid #3d6a83;background:linear-gradient(150deg,#112b40,#06111b);box-shadow:inset 0 0 9px #4da9ce22}
+.metric small{display:block;font-size:7px;line-height:1.15;color:#d9e4ef;font-weight:800;white-space:normal;letter-spacing:.1px}
+.metric b{display:block;font-size:15px;line-height:1.25;margin-top:4px;color:#fff;white-space:nowrap}
+#pl{color:#00e65c!important}
+.panel{min-width:0;padding:8px;border:1px solid #b4863f;border-radius:12px;background:linear-gradient(150deg,#0b1c2b,#020a12 78%);box-shadow:0 0 8px #ffb72d17,inset 0 0 12px #16354a66}
+.panel h2{font-size:10px;line-height:1.25;letter-spacing:.15px;margin:0 0 6px;color:#f5f7fb;font-weight:850}
+.hint{font-size:8px;color:#9fb1c4;line-height:1.35}
+.row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.btn{min-height:31px;padding:5px 8px;border-radius:8px;border:1px solid #e5ad44;background:linear-gradient(145deg,#152b40,#07111b);color:white;font-size:9px;font-weight:800;box-shadow:0 0 6px #f7b73320}
+.btn.gold{background:linear-gradient(180deg,#ffe08a,#c27a0c);color:#1a1204;border:1px solid #fff0b2}
+.btn.danger{background:linear-gradient(180deg,#f43c49,#8e0616);border-color:#ff7c81;color:white}
+.num{height:31px;min-height:31px;width:100%;padding:0;border:1px solid #9aa8b8;border-radius:7px;background:linear-gradient(150deg,#26364b,#0a121c);color:white;font-weight:850;font-size:13px;box-shadow:inset 0 0 6px #ffffff16}
+.num.red{background:linear-gradient(145deg,#f51c31,#9d0618);border-color:#ff7881;box-shadow:0 0 4px #ff213d66,inset 0 0 5px #fff2}
+.num.black{background:linear-gradient(145deg,#273548,#070d15);border-color:#9aa6b3}
+.num.zero{background:linear-gradient(145deg,#00df63,#006d32);border:2px solid #7bff9f;box-shadow:0 0 8px #00ff5a88}
+.num.selected{outline:2px solid var(--gold);outline-offset:1px}
+.numbergrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.result-layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(104px,.95fr);gap:6px}
+.result-side{display:grid;gap:5px;align-content:start;min-width:0}
+.side-card{padding:7px 6px;border:1px solid #c18c3d;border-radius:10px;background:linear-gradient(145deg,#0b1d2d,#020a11)}
+.side-title{font-size:8px;font-weight:900;line-height:1.2;margin-bottom:6px;white-space:nowrap}
+.history{display:flex;gap:3px;flex-wrap:nowrap;overflow:hidden;min-height:24px}
+.ball{width:19px;height:19px;flex:0 0 19px;border-radius:5px;display:grid;place-items:center;font-size:8px;font-weight:900;border:1px solid #8294a9}
+.ball.red{background:#bd0b20}.ball.black{background:#101c2a}.ball.zero{background:#009c4a}
+.window-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.window-buttons button{min-width:0;min-height:27px;border:1px solid #8b9aaa;border-radius:7px;background:#111f30;color:white;font-size:10px;font-weight:850}
+.window-buttons button.chosen{background:linear-gradient(#ffe48b,#d08a15);color:#1b1202;border-color:#fff1af;box-shadow:0 0 7px #ffbd35aa}
+.zero-line{display:flex;align-items:center;gap:4px;font-size:8px;white-space:nowrap}
+.zero-badge{background:linear-gradient(#00d95d,#007b37);border:1px solid #8affae;border-radius:6px;padding:5px 9px;font-size:16px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.stat{padding:4px 5px;background:#081523;border:1px solid #354d63;border-radius:6px;min-width:0}
+.stat small{font-size:7px;display:block;color:#b9c6d3}
+.stat b{font-size:11px}
+.bar{height:3px;background:#24374c;border-radius:5px;margin-top:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.prediction-title{text-align:center;font-size:11px!important;color:#fff!important;margin:0 0 7px!important}
+.prediction-panels{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pred-card{padding:7px 6px;border-radius:10px;min-width:0;background:#06131b}
+.pred-card.inside{border:1px solid #00e65b;box-shadow:0 0 8px #00f05b38,inset 0 0 8px #00d75b19}
+.pred-card.outside{border:1px solid #bd48ff;box-shadow:0 0 8px #b22dff44,inset 0 0 8px #a82cff22}
+.pred-card h3{font-size:9px;line-height:1.2;margin:0 0 7px;text-align:center}
+.candidate-list{display:grid;gap:4px}
+.candidate{display:grid;grid-template-columns:20px 26px minmax(0,1fr) auto;align-items:center;gap:3px;padding:4px 3px;border:1px solid #705b32;border-radius:6px;background:#0a1724;min-width:0}
+.candidate .rank{font-size:8px;color:var(--gold);font-weight:900}
+.candidate .ball{width:25px;height:25px;flex-basis:25px;border-radius:5px;font-size:11px}
+.candidate .name{font-size:8px;font-weight:900;line-height:1.1}
+.candidate .detail{font-size:6px;color:#9eafc1;line-height:1.2;margin-top:2px}
+.candidate .score{font-size:7px;color:#ffe08a;font-weight:900;white-space:nowrap}
+.outside-candidate{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;border:1px solid #8a50ae;border-radius:6px;padding:5px;background:#100d20}
+.outside-candidate .name{font-size:8px;font-weight:900}
+.outside-candidate .detail{font-size:6px;color:#b3a9c4}
+.outside-candidate .score{font-size:8px;color:#fff;font-weight:900}
+.fon-outside-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5px}
+.fon-table,.outside-analysis{border:1px solid #9b743e;border-radius:10px;padding:6px 5px;background:linear-gradient(145deg,#0c1b28,#030b13);min-width:0}
+.fon-table h3,.outside-analysis h3{font-size:9px;margin:0 0 5px}
+.fon-row{display:grid;grid-template-columns:65px minmax(0,1fr) 22px;gap:3px;align-items:center;padding:5px 2px;border-bottom:1px solid #32485a;font-size:7px;line-height:1.2}
+.fon-row:last-child{border-bottom:0}
+.fon-row b{color:#ffdc65;font-size:7px}
+.fon-row span{overflow-wrap:anywhere;color:#e3eaf2}
+.fon-row strong{text-align:center;background:#008c42;border-radius:5px;padding:3px 0;font-size:8px}
+.fon-row strong.hit-mid{background:#b17a08}.fon-row strong.hit-high{background:#008c42}
+.outside-analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.outside-stat{display:flex;justify-content:space-between;gap:2px;align-items:center;padding:4px 4px;border:1px solid #b58b43;border-radius:6px;background:#0c1b28;font-size:7px;min-width:0}
+.outside-stat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.outside-stat b{background:#006e3a;border-radius:4px;padding:2px 5px;font-size:8px}
+.action-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;border:1px solid #a77b39;border-radius:11px;background:#06131f}
+.action-row button{min-width:0;min-height:43px;border-radius:8px;border:1px solid #e5ad44;background:linear-gradient(#f7c75d,#9b5c0a);color:#1b1205;font-size:7px;font-weight:950;padding:4px 2px;box-shadow:0 0 7px #ffbd3544}
+.action-row button.green{background:linear-gradient(#43ff86,#008c3d);border-color:#a5ffb8;color:#03190a}
+.action-row button.red{background:linear-gradient(#ff6b73,#a00018);border-color:#ffadb3;color:#fff}
+.action-row button span{display:block;font-size:13px;margin-bottom:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+.field label{display:block;font-size:8px;color:#b6c4d2;margin-bottom:3px}
+select,input{width:100%;min-height:35px;background:#071523;color:#fff;border:1px solid #587089;border-radius:7px;padding:7px;font-size:10px}
+.outcome{background:#081523;border:1px solid #435b70;border-radius:8px;padding:7px;margin-top:6px;font-size:9px;line-height:1.4}
+.good{color:#52e99a}.warn{color:#ffd36b}.muted{color:#9aafc3}
+#strategyPanel,#outsidePredictionPanel{display:none}
+.footer{text-align:center;font-size:7px;color:#8093a8;padding:3px}
+.bottom-nav{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));background:rgba(3,10,17,.98);border-top:1px solid #89632e}
+.bottom-nav button{min-width:0;border:1px solid #324b65;background:linear-gradient(145deg,#142b40,#07111c);color:#e9eff6;min-height:48px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 8px system-ui}
+.bottom-nav button .nav-icon{font-size:16px;line-height:1}
+.bottom-nav button.active{background:linear-gradient(#ffdc79,#a96808);color:#1a1204;border-color:#fff0a5;box-shadow:0 0 8px #ffbd45}
+.quick-menu{display:none;position:absolute;z-index:40;top:8px;left:8px;padding:7px;background:#0b1b2b;border:1px solid var(--gold);border-radius:9px;box-shadow:0 7px 20px #000a}
+.quick-menu.open{display:grid;gap:5px}
+.quick-menu button{background:#142a3e;color:white;border:1px solid #785b30;border-radius:6px;padding:8px;text-align:left;font-size:9px}
+#toast{font-size:8px;color:#ffdc7a;text-align:center;min-height:12px}
+@media(max-width:360px){
+ main{padding-left:4px;padding-right:4px}
+ .metric small{font-size:6px}.metric b{font-size:13px}
+ .result-layout{grid-template-columns:minmax(0,2fr) minmax(96px,.9fr)}
+ .num{height:28px;min-height:28px;font-size:12px}
+ .fon-row{grid-template-columns:56px minmax(0,1fr) 19px;font-size:6px}
+ .fon-row span{font-size:6px}
+ .candidate .detail{font-size:5.5px}
+ .action-row button{font-size:6px}
+}
+
+/* Reference-matched finishing details */
+.header-hotspot{position:absolute;top:4%;height:34%;width:11%;border:0;background:transparent;border-radius:14px}
+.menu-hotspot{left:1.5%}.settings-hotspot{right:1.5%}
+#topInside{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#topInside .candidate{display:flex;flex-direction:column;gap:2px;padding:4px 1px;min-width:0;text-align:center;border:1px solid #d5a84a;background:linear-gradient(145deg,#102333,#050d14)}
+#topInside .candidate .rank{display:none}
+#topInside .candidate .ball{width:100%;height:29px;flex:0 0 29px;font-size:13px;border:1px solid #ffdb70;background:linear-gradient(145deg,#26384a,#08121d)}
+#topInside .candidate .name{font-size:7px;white-space:nowrap}
+#topInside .candidate .detail{font-size:5px;min-height:15px;overflow-wrap:anywhere}
+#topInside .candidate .score{font-size:7px;color:#fff;background:linear-gradient(#009e47,#005b2b);border:1px solid #00e65b;border-radius:5px;padding:3px 1px;width:100%}
+#topOutside .candidate{grid-template-columns:minmax(0,1fr) auto;border:1px solid #8c42bd;background:linear-gradient(145deg,#221137,#090c18);padding:6px}
+#topOutside .candidate .rank,#topOutside .candidate>span:nth-child(2){display:none}
+#topOutside .candidate .name{font-size:8px}
+#topOutside .candidate .detail{font-size:6px}
+#topOutside .candidate .score{font-size:8px;color:#fff}
+.chip{display:inline-block;border:1px solid #6e8397;border-radius:5px;padding:3px 5px;font-size:7px;margin:2px;background:#10263a}
+.chip.red{background:#9d1225}.chip.black{background:#101b28}.chip.zero{background:#007b3c}
+.outside-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.outside-card{width:100%;text-align:left;background:#081522;border:1px solid #b88b42;border-radius:7px;padding:6px;color:#edf3fa;min-height:48px}
+.outside-card .cat{font-size:8px;font-weight:900;display:block}
+.outside-card .meta{font-size:6px;color:#a9bac9;display:block;margin-top:3px}
+.outside-card.active{border-color:#ffe17b;box-shadow:0 0 0 1px #e8bb6344 inset}
+#foninfo{font-size:7px;line-height:1.3}
+#fonhits{font-size:7px;line-height:1.3}
+
+.pattern-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pattern-card{min-width:0;padding:6px;border:1px solid #9d7842;border-radius:7px;background:linear-gradient(145deg,#102236,#06101b)}
+.pattern-head{display:flex;justify-content:space-between;gap:3px;align-items:center;font-size:8px;font-weight:900}
+.pattern-state{font-size:7px;color:#ffdc76;text-align:right}
+.pattern-seq{display:flex;gap:2px;flex-wrap:nowrap;margin-top:5px;overflow:hidden}
+.pattern-dot{width:12px;height:12px;flex:0 0 12px;border-radius:3px;display:grid;place-items:center;font-size:6px;font-weight:900;color:white}
+.pattern-dot.hit{background:#008b45;border:1px solid #4eff9c}
+.pattern-dot.miss{background:#a40f28;border:1px solid #ff7587}
+.pattern-dot.zero{background:#b37a08;border:1px solid #ffdc76}
+.pattern-note{font-size:6px;color:#aebfd0;margin-top:4px;line-height:1.25}
+.pattern-card.watch{border-color:#d4a443;box-shadow:0 0 5px #ffcb4b22}
+.pattern-card.detected{border-color:#00d65a;box-shadow:0 0 6px #00e65b33}
+</style>
+
+<style>
+:root{--bg:#06111e;--panel:#0c1b2b;--gold:#e9bd5d;--line:#314a63;--white:#f6f8fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#050d17;color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{max-width:430px;margin:0 auto;position:relative;padding:0 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
+.simple-header{height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#050b13,#102337,#050b13);border-bottom:1px solid #6e542e;padding:4px 8px}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left}
+.brand-row img{width:38px;height:38px;object-fit:contain;border-radius:7px}
+.brand-name{font-size:14px;line-height:1.15;font-weight:900;letter-spacing:.45px;color:#ffe09a}
+.brand-sub{font-size:8px;line-height:1.2;letter-spacing:.9px;color:#a9b9cb;margin-top:3px}
+.simple-main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:7px;padding:7px 8px 8px;overflow:hidden}
+.simple-stats{height:42px;flex:0 0 42px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.simple-stats>div{min-width:0;border:1px solid #35516c;border-radius:8px;background:linear-gradient(145deg,#142b40,#091522);padding:4px 6px;text-align:center}
+.simple-stats small{display:block;font-size:7px;line-height:1.1;color:#a9bacb;letter-spacing:.5px}
+.simple-stats b{display:block;font-size:13px;line-height:1.25;margin-top:2px;white-space:nowrap}
+#pl{color:#3ce88b}
+.simple-predictions{flex:0 0 auto;min-height:0;border:1px solid #a47d3d;border-radius:10px;background:linear-gradient(145deg,#102438,#07111c);padding:7px;box-shadow:0 0 9px #dca74416}
+.prediction-heading{text-align:center;font-size:10px;font-weight:900;letter-spacing:.8px;color:#ffe09a;margin-bottom:6px}
+.prediction-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.simple-pred-card{min-width:0;border-radius:8px;padding:6px 5px;background:#071522}
+.inside-card{border:1px solid #00b957}
+.outside-card{border:1px solid #9b58c5}
+.simple-card-title{text-align:center;font-size:8px;font-weight:900;letter-spacing:.4px;margin-bottom:5px}
+.inside-card .simple-card-title{color:#72f5a7}
+.outside-card .simple-card-title{color:#e1b2ff}
+.simple-inside-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.simple-inside-list .candidate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 1px;min-width:0;min-height:38px;border-radius:6px;border:1px solid #a17b3b;background:linear-gradient(145deg,#1b3044,#08111b)}
+.simple-inside-list .candidate .rank,.simple-inside-list .candidate .detail,.simple-inside-list .candidate .score{display:none}
+.simple-inside-list .candidate .ball{width:25px;height:25px;flex:0 0 25px;border-radius:50%;font-size:11px;border:1px solid #ffdc8c}
+.simple-inside-list .candidate .name{font-size:6px;color:#dce7f2;margin-top:2px;white-space:nowrap}
+.simple-outside-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}
+.simple-outside-list .candidate{display:grid;grid-template-columns:17px minmax(0,1fr) auto;align-items:center;gap:4px;padding:3px 5px;min-width:0;min-height:20px;border-radius:5px;border:1px solid #704b90;background:linear-gradient(90deg,#26163a,#0b1220)}
+.simple-outside-list .candidate.top-three{border-color:#d8ad52;background:linear-gradient(90deg,#3c2d16,#111a25);box-shadow:inset 0 0 0 1px #d8ad5233}
+.simple-outside-list .rank{display:block;font-size:7px;font-weight:900;color:#e8c879;text-align:center}
+.simple-outside-list .candidate>span:nth-child(2){display:none}
+.simple-outside-list .candidate .detail{display:block;font-size:6px;line-height:1.1;color:#9fb2c6;white-space:nowrap}
+.simple-outside-list .candidate .name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:7px;font-weight:900;color:#fff;white-space:nowrap}
+.simple-outside-list .candidate .score{display:block;font-size:6px;color:#d9c28c;white-space:nowrap}
+.simple-status{text-align:center;font-size:7px;color:#a8bacb;line-height:1.25;margin-top:5px}
+.simple-entry{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid #4a617a;border-radius:10px;background:linear-gradient(145deg,#102337,#07111d);padding:7px}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:6px;flex:0 0 auto}
+.entry-head>span{font-size:9px;font-weight:900;letter-spacing:.5px;color:#e9eef6}
+.entry-actions{display:flex;gap:5px}
+.entry-actions button{min-width:48px;height:25px;padding:0 8px;border-radius:6px;border:1px solid #b98b40;background:linear-gradient(#21384e,#0b1724);color:#fff;font-size:8px;font-weight:800}
+.entry-actions button:last-child{border-color:#c64a59;background:linear-gradient(#b82c3c,#741321)}
+.simple-number-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(27px,1fr));gap:4px}
+.simple-number-grid .num{width:100%;height:100%;min-height:27px;padding:0;border-radius:6px;font-size:13px;font-weight:900;color:#fff;border:1px solid #73849a;background:linear-gradient(145deg,#27394e,#0c1725);box-shadow:inset 0 0 4px #ffffff12}
+.simple-number-grid .num.red{background:linear-gradient(145deg,#e92d43,#8f1022);border-color:#fa7380}
+.simple-number-grid .num.black{background:linear-gradient(145deg,#27384d,#0a111c);border-color:#687a90}
+.simple-number-grid .num.zero{background:linear-gradient(145deg,#10d875,#006b37);border:1px solid #7bffae;box-shadow:0 0 5px #00e65a66}
+.entry-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;flex:0 0 auto;padding-top:5px;font-size:7px;color:#9eafc1}
+.entry-foot b{color:#ffdc8b;font-size:10px}
+.simple-footer{flex:0 0 12px;text-align:center;font-size:6px;color:#6f8297;letter-spacing:.7px}
+.simple-bottom-nav{display:none}
+.engine-support{display:none!important}
+@media(max-height:700px){
+ .simple-header{height:46px;flex-basis:46px}
+ .brand-row img{width:32px;height:32px}
+ .brand-name{font-size:12px}
+ .simple-main{gap:5px;padding:5px 6px}
+ .simple-stats{height:36px;flex-basis:36px}
+ .simple-predictions{padding:5px}
+ .prediction-heading{font-size:9px;margin-bottom:4px}
+ .simple-pred-card{padding:4px}
+ .simple-inside-list .candidate{min-height:33px}
+ .simple-inside-list .candidate .ball{width:21px;height:21px;flex-basis:21px}
+ .simple-number-grid{gap:3px;grid-template-rows:repeat(6,minmax(24px,1fr))}
+ .simple-number-grid .num{min-height:24px;font-size:12px}
+ .entry-head{margin-bottom:4px}
+ .entry-actions button{height:22px}
+}
+@media(max-width:360px){
+ .simple-main{padding-left:5px;padding-right:5px}
+ .prediction-columns{grid-template-columns:1fr 1fr}
+ .simple-card-title{font-size:7px}
+ .simple-outside-list .candidate .name{font-size:7px}
+ .simple-number-grid{gap:2px}
+}
+</style>
+
+<style>
+/* Alignment corrections based on the marked Android screenshot */
+.simple-header{height:76px;flex:0 0 76px;justify-content:center;padding:5px 8px}
+.brand-row{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center}
+.brand-row img{width:30px;height:30px;display:block;object-fit:contain;margin:0 auto}
+.brand-copy{width:100%;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand-name{width:100%;font-size:13px;line-height:1.15;letter-spacing:.7px;text-align:center;white-space:nowrap}
+.brand-sub{width:100%;font-size:7px;line-height:1.15;letter-spacing:.8px;text-align:center;white-space:nowrap;margin-top:2px}
+.simple-predictions{width:100%;min-width:0;overflow:hidden}
+.prediction-columns{width:100%;min-width:0;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch}
+.simple-pred-card{width:100%;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.simple-card-title{display:block;width:100%;min-width:0;height:auto;min-height:18px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:8px;letter-spacing:.15px;margin:0 0 5px;padding:0 1px}
+.simple-inside-list,.simple-outside-list{width:100%;min-width:0}
+.simple-inside-list{grid-template-columns:repeat(5,minmax(0,1fr));}
+.simple-inside-list .candidate{min-width:0;overflow:hidden}
+.simple-outside-list .candidate{min-width:0;overflow:hidden}
+.entry-head{min-height:23px;flex:0 0 auto;margin-bottom:5px}
+.simple-number-grid{flex:1 1 0;min-height:0}
+.entry-foot{flex:0 0 auto;min-height:19px}
+.entry-actions-bottom{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:10px;padding-top:5px;margin-top:2px}
+.entry-actions-bottom button{height:29px;min-width:88px;padding:0 14px;font-size:9px;letter-spacing:.4px}
+.entry-actions-bottom button:first-child{background:linear-gradient(#263f56,#0b1926);border-color:#d3aa5c}
+.entry-actions-bottom button:last-child{background:linear-gradient(#b82c3c,#741321);border-color:#f07882}
+@media(max-height:700px){
+ .simple-header{height:66px;flex-basis:66px}
+ .brand-row img{width:25px;height:25px}
+ .brand-name{font-size:12px}
+ .simple-main{gap:4px;padding:4px 6px}
+ .simple-stats{height:34px;flex-basis:34px}
+ .simple-predictions{padding:5px}
+ .simple-number-grid{gap:3px}
+ .entry-actions-bottom button{height:25px}
+}
+@media(max-width:360px){
+ .brand-name{font-size:11px;letter-spacing:.4px}
+ .brand-sub{font-size:6px}
+ .simple-card-title{font-size:7px}
+ .prediction-columns{gap:4px}
+ .entry-actions-bottom button{min-width:78px}
+}
+</style>
+
+<style>
+/* Final keypad and inside-prediction alignment */
+.simple-inside-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch;justify-items:stretch;gap:5px!important;width:100%;padding:0 2px;min-width:0}
+.simple-inside-list .candidate{width:100%;min-width:0;min-height:50px;padding:5px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:hidden}
+.simple-inside-list .candidate .ball{display:flex;align-items:center;justify-content:center;width:100%!important;max-width:43px;height:38px!important;flex:0 0 38px!important;margin:0 auto;font-size:13px!important;line-height:1}
+.simple-inside-list .candidate>span:last-child{display:none!important}
+.inside-card .simple-card-title,.outside-card .simple-card-title{width:100%;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;min-height:20px;line-height:1.2;font-size:8px;letter-spacing:.1px;padding:0;margin:0 0 5px}
+.prediction-columns{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:7px!important}
+.simple-pred-card{min-width:0!important;padding:6px 5px!important}
+.simple-number-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(27px,1fr))!important}
+.simple-number-grid .clear-cell{grid-column:7;grid-row:6;display:flex;align-items:center;justify-content:center;min-width:0;padding:2px;font-size:8px!important;letter-spacing:.2px;color:#fff;background:linear-gradient(145deg,#bd3045,#711424)!important;border:1px solid #ff8590!important;box-shadow:inset 0 0 4px #ffffff20}
+.entry-actions-bottom{justify-content:center;padding-top:5px}
+.entry-actions-bottom button{min-width:112px!important}
+@media(max-height:700px){
+ .simple-inside-list .candidate{min-height:42px;padding:3px 1px!important}
+ .simple-inside-list .candidate .ball{height:32px!important;flex-basis:32px!important}
+ .simple-number-grid .clear-cell{font-size:7px!important}
+}
+@media(max-width:360px){
+ .inside-card .simple-card-title,.outside-card .simple-card-title{font-size:7px}
+ .simple-inside-list{gap:3px!important}
+ .simple-inside-list .candidate .ball{max-width:38px}
+}
+</style>
+
+<style>
+.current-entry-box{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;padding:6px 10px;border:1px solid #54718c;border-radius:8px;background:linear-gradient(110deg,#142d43,#091522);min-height:48px}
+.current-entry-label{font-size:8px;font-weight:900;letter-spacing:.7px;color:#d9e5f1}
+.current-entry-caption{font-size:7px;color:#9db1c4}
+.current-entry-value{grid-column:2;grid-row:1/3;width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid #8293a6;background:linear-gradient(145deg,#26384c,#101b29);font-size:17px;font-weight:900;color:#fff}
+.current-entry-value.red{background:linear-gradient(145deg,#df2b42,#9d1529);border-color:#ff8290;color:#fff}
+.current-entry-value.black{background:linear-gradient(145deg,#29394d,#101925);border-color:#71849a;color:#fff}
+.current-entry-value.zero{background:linear-gradient(145deg,#08b967,#006c3b);border-color:#71ffad;color:#fff}
+.simple-number-grid .undo-cell{grid-column:span 2;width:100%;height:100%;min-height:27px;border:1px solid #e2bd69!important;border-radius:7px!important;background:linear-gradient(180deg,#344f69,#15283a)!important;color:#fff!important;font-size:10px!important;font-weight:900!important;letter-spacing:.5px;box-shadow:0 2px 6px #0005,inset 0 1px 0 #ffffff44}
+.simple-number-grid .undo-cell:active{filter:brightness(1.18);transform:translateY(1px)}
+.simple-number-grid .clear-cell{grid-column:span 3;width:100%;height:100%;min-height:27px;border:1px solid #ffb06b!important;border-radius:7px!important;background:linear-gradient(180deg,#ff8a43,#e24c35 55%,#a91e35)!important;color:#fff!important;font-size:10px!important;font-weight:900!important;letter-spacing:1px;box-shadow:0 2px 7px #ef603b55,inset 0 1px 0 #ffffff66}
+.simple-number-grid .clear-cell:active{filter:brightness(1.15);transform:translateY(1px)}
+@media(max-height:700px){
+ .current-entry-box{min-height:40px;padding:4px 8px}
+ .current-entry-value{height:34px;width:34px;font-size:16px}
+}
+</style>
+
+<style>
+.signal-strip{margin-top:6px;padding-top:5px;border-top:1px solid #344b63}
+.signal-strip-title{text-align:center;font-size:7px;font-weight:900;letter-spacing:.8px;color:#e9c879;margin-bottom:4px}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.signal-item{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:5px 6px;border:1px solid #344b63;border-radius:6px;background:#091725}
+.signal-item b{font-size:7px;line-height:1.15;letter-spacing:.1px;color:#dce7f2;min-width:0}
+.signal-state{flex:0 0 auto;font-size:6px;font-weight:900;letter-spacing:.4px;padding:3px 5px;border-radius:5px}
+.signal-state.watch{color:#ffe4a0;background:#61481b;border:1px solid #b88a3b}
+.signal-state.wait{color:#b7c6d5;background:#1b2b3d;border:1px solid #40566e}
+.signal-item.watch{border-color:#92713a;background:#151c25}
+@media(max-height:700px){
+ .signal-strip{margin-top:4px;padding-top:3px}
+ .signal-item{padding:3px 5px}
+ .signal-strip-title{margin-bottom:3px}
+}
+@media(max-width:360px){
+ .signal-item b{font-size:6px}
+ .signal-state{font-size:5px;padding:2px 4px}
+}
+</style>
+
+<style>
+/* All twelve outside categories, in a two-column mobile grid */
+.simple-predictions{padding:6px}
+.prediction-heading{margin-bottom:4px}
+.simple-pred-card{padding:5px}
+.inside-card .simple-inside-list .candidate{min-height:32px;padding:2px 1px}
+.inside-card .simple-inside-list .candidate .ball{width:22px;height:22px;flex-basis:22px;font-size:10px}
+.outside-card .simple-card-title{margin-bottom:4px;font-size:7px;letter-spacing:.25px}
+.simple-outside-list .candidate.top-three .rank{color:#ffe08a}
+@media(max-height:760px){
+ .simple-predictions{padding:4px}
+ .simple-pred-card{padding:4px}
+ .simple-outside-list{gap:2px 4px}
+ .simple-outside-list .candidate{min-height:18px;padding:2px 4px}
+ .simple-outside-list .candidate .name{font-size:6px}
+ .simple-outside-list .candidate .detail{font-size:5px}
+}
+@media(max-width:360px){
+ .simple-outside-list{gap:2px 3px}
+ .simple-outside-list .candidate{grid-template-columns:14px minmax(0,1fr) auto;gap:2px;padding:2px 3px}
+ .simple-outside-list .candidate .name{font-size:6px}
+ .simple-outside-list .candidate .score{font-size:5px}
+}
+</style>
+
+<style>
+.admin-access-btn{position:absolute;right:9px;top:8px;z-index:3;padding:5px 7px;border:1px solid #b98b40;border-radius:7px;background:linear-gradient(145deg,#21384e,#08131f);color:#f5d68c;font-size:7px;font-weight:900;letter-spacing:.5px}
+.auth-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,7,13,.97);backdrop-filter:blur(8px);overflow:auto}
+.auth-overlay.open{display:flex}
+.auth-card{width:100%;max-width:380px;padding:18px;border:1px solid #b98b40;border-radius:15px;background:linear-gradient(150deg,#10283d,#050d17);box-shadow:0 15px 45px #000b}
+.auth-brand{text-align:center;color:#ffdf9a;font-weight:950;font-size:17px;letter-spacing:.5px}
+.auth-sub{text-align:center;color:#9fb4c9;font-size:9px;margin:4px 0 15px}
+.auth-title{font-size:13px;font-weight:900;color:#f5d68c;margin:8px 0}
+.auth-note{font-size:9px;line-height:1.45;color:#a8bacb;margin:7px 0 12px}
+.auth-label{display:block;color:#dbe7f2;font-size:9px;font-weight:800;margin:9px 0 4px}
+.auth-input{width:100%;height:39px;border:1px solid #49647e;border-radius:8px;background:#061321;color:white;padding:0 11px;font-size:15px;letter-spacing:3px;outline:none}
+.auth-input:focus{border-color:#e4b75c;box-shadow:0 0 0 2px #e4b75c33}
+.auth-btn{width:100%;min-height:38px;margin-top:9px;border:1px solid #e9c16b;border-radius:8px;background:linear-gradient(180deg,#ffe08a,#bd790e);color:#211605;font-size:10px;font-weight:950}
+.auth-btn.secondary{background:linear-gradient(145deg,#1b344b,#091725);color:#f4f7fb;border-color:#506b85}
+.auth-btn.danger{background:linear-gradient(180deg,#ed5b4b,#9f1d2b);color:white;border-color:#ff9a78}
+.auth-msg{min-height:15px;margin-top:8px;font-size:9px;color:#ffc2a6;line-height:1.35}
+.auth-divider{height:1px;background:#344b60;margin:13px 0}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.auth-textarea{width:100%;min-height:88px;padding:8px;border-radius:7px;border:1px solid #49647e;background:#061321;color:#dce7f2;font:9px monospace;resize:vertical}
+.auth-small{font-size:8px;color:#8fa5ba;line-height:1.4}
+.auth-hidden{display:none!important}
+@media(max-height:700px){.auth-card{padding:13px}.auth-title{margin:5px 0}.auth-input{height:35px}.auth-btn{min-height:34px;margin-top:6px}}
+</style>
+
+<style>
+/* Premium champagne-gold border theme for the Android dashboard */
+:root{--gold-line:#d8b45a;--gold-soft:#8e6a2d;--gold-glow:#d8a94330}
+.simple-header{
+ background:linear-gradient(100deg,#030912 0%,#152638 48%,#030912 100%);
+ border-bottom:1.5px solid #d5ad55;
+ box-shadow:0 2px 12px #d5ad5522
+}
+.brand-name{color:#f6d88f!important;text-shadow:0 0 8px #e2b85a44}
+.simple-stats{gap:5px}
+.simple-stats>div{
+ border:1.3px solid #bd974c!important;
+ background:linear-gradient(145deg,#172d40,#091522)!important;
+ box-shadow:inset 0 0 0 1px #f8df9a18,0 0 7px #d7aa4b18
+}
+.current-entry-box{
+ border:1.5px solid #d2ad5c!important;
+ box-shadow:inset 0 0 0 1px #f4d99120,0 0 8px #d5ad5520
+}
+.current-entry-value{
+ border:1.5px solid #e3c477!important;
+ box-shadow:0 0 7px #d5ad5530
+}
+.simple-predictions{
+ border:1.6px solid #e0bd69!important;
+ box-shadow:inset 0 0 0 1px #f5dfa52a,0 0 10px #d7a94b26!important
+}
+.simple-pred-card{
+ border:1.2px solid #b99149!important;
+ box-shadow:inset 0 0 0 1px #f7df9b14,0 0 6px #d5ad5515
+}
+.inside-card{border-color:#c7a052!important}
+.outside-card{border-color:#c4a05d!important}
+.simple-card-title,.prediction-heading{color:#f3d58c!important}
+.signal-strip{border-top:1px solid #a98442!important}
+.signal-item{
+ border:1px solid #9d7a3e!important;
+ box-shadow:inset 0 0 0 1px #f5df9b10
+}
+.signal-item.watch{border-color:#e0b95d!important;box-shadow:0 0 6px #d7a94b22}
+.simple-entry{
+ border:1.6px solid #d6b15e!important;
+ box-shadow:inset 0 0 0 1px #f5dfa51c,0 0 10px #d5ad551e
+}
+.simple-number-grid .num{border-width:1.2px}
+.entry-head{color:#f1d38b!important}
+.simple-footer{color:#c7a96a!important}
+.simple-bottom-nav{border-top:1px solid #c6a052!important}
+</style>
+
+<style>
+/* Full-height Android layout matching the supplied gold dashboard reference */
+html,body{width:100%;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;background:#030914}
+body{max-width:430px;margin:0 auto;position:relative;display:block;padding:0 0 max(12px,env(safe-area-inset-bottom));}
+.simple-header{width:100%;height:auto;min-height:0;flex:none;position:relative;display:block;padding:0;border:0;border-bottom:2px solid #d8a93e;background:#030914;box-shadow:0 3px 10px #e6aa282b}
+.header-banner{display:block;width:100%;height:auto;aspect-ratio:734/122;object-fit:cover}
+.admin-access-btn{top:auto;right:7px;bottom:5px;padding:4px 7px;background:#071321dd;border-color:#e6bd62;color:#ffe39a;font-size:7px}
+.simple-main{width:100%;max-width:430px;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 7px 12px;overflow:visible}
+.simple-stats{height:auto;min-height:47px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0}
+.simple-stats>div{min-height:47px;padding:6px 3px;border:1.5px solid #d2a64e;border-radius:10px;background:linear-gradient(145deg,#10283d,#030b15);box-shadow:inset 0 0 0 1px #ffe39a22,0 0 7px #e5ae3c22}
+.simple-stats small{font-size:8px;line-height:1.15;color:#f1d88e;letter-spacing:.35px}
+.simple-stats b{font-size:16px;line-height:1.25;margin-top:3px;color:#fff}
+.current-entry-box{min-height:54px;padding:7px 10px;border:1.6px solid #e1b653;border-radius:10px;background:linear-gradient(110deg,#142e45,#061321);box-shadow:inset 0 0 0 1px #ffdf8b22,0 0 8px #dba83b22}
+.current-entry-label{font-size:10px;color:#ffe19a}
+.current-entry-caption{font-size:8px;color:#c4d1df}
+.current-entry-value{width:43px;height:43px;font-size:19px;border:1.5px solid #f2cc70;box-shadow:0 0 8px #e6b64a44}
+.simple-predictions{width:100%;min-width:0;flex:none;overflow:visible;padding:8px;border:1.8px solid #e2b44f;border-radius:13px;background:linear-gradient(155deg,#071a25,#030a13);box-shadow:inset 0 0 0 1px #ffe7a52b,0 0 10px #e2ad3b20}
+.prediction-heading{font-size:13px!important;line-height:1.3!important;letter-spacing:.7px;color:#ffdc83!important;margin:0 0 8px!important;text-shadow:0 0 7px #d99c2e55}
+.prediction-columns{width:100%;display:grid;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;align-items:stretch}
+.simple-pred-card{width:100%;min-width:0;padding:7px!important;border-radius:10px;background:linear-gradient(145deg,#071520,#020910);overflow:visible}
+.inside-card{border:1.5px solid #b9a04b!important;box-shadow:inset 0 0 0 1px #e5d18c22,0 0 7px #00bd5a20}
+.outside-card{border:1.5px solid #d0a34c!important;box-shadow:inset 0 0 0 1px #ffe29a20,0 0 7px #d9a63a22}
+.inside-card .simple-card-title,.outside-card .simple-card-title{height:auto;min-height:20px;margin:0 0 6px!important;font-size:10px!important;line-height:1.25;color:#ffe08a!important;letter-spacing:.3px;white-space:normal}
+.simple-inside-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;width:100%;padding:0 2px}
+.simple-inside-list .candidate{min-width:0;min-height:51px;padding:4px 2px!important;border:1.5px solid #d9b35d!important;border-radius:8px!important;background:linear-gradient(145deg,#1b3044,#060e17)!important;box-shadow:inset 0 0 0 1px #ffe9ad18,0 0 5px #d9aa4722}
+.simple-inside-list .candidate .ball{width:100%!important;max-width:52px;height:39px!important;flex:0 0 39px!important;border:1px solid #f3d17a!important;border-radius:6px!important;background:linear-gradient(145deg,#293c50,#09121d)!important;color:white;font-size:17px!important;font-weight:900}
+.simple-outside-subtitle{text-align:center;color:#d8c58f;font-size:7px;line-height:1.2;margin:-3px 0 6px;letter-spacing:.3px}
+.simple-outside-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 6px!important;width:100%}
+.simple-outside-list .candidate{display:grid!important;grid-template-columns:21px minmax(0,1fr) auto!important;gap:3px!important;align-items:center;min-width:0;min-height:26px;padding:4px 5px!important;border:1px solid #9e813e!important;border-radius:7px!important;background:linear-gradient(145deg,#101f30,#050b13)!important;overflow:hidden}
+.simple-outside-list .candidate.top-three{border:1.5px solid #edc75f!important;background:linear-gradient(90deg,#4a3515,#16121a)!important;box-shadow:inset 0 0 0 1px #ffe59a25,0 0 5px #e0a62e33}
+.simple-outside-list .candidate .rank{display:block!important;font-size:8px;color:#f5d16e!important;font-weight:950}
+.simple-outside-list .candidate>span:nth-child(2){display:none!important}
+.simple-outside-list .candidate>span:nth-child(3){display:block;min-width:0}
+.simple-outside-list .candidate .name{display:block;font-size:8px!important;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simple-outside-list .candidate .detail{display:block;font-size:6px!important;line-height:1.1;color:#b9c6d3;white-space:nowrap}
+.simple-outside-list .candidate .score{display:block;font-size:7px!important;color:#ffe29a;white-space:nowrap}
+.simple-status{margin-top:5px;font-size:7px;color:#c4b17d;text-align:left}
+.pattern-panel{width:100%;padding:8px;border:1.8px solid #dcb252;border-radius:13px;background:linear-gradient(155deg,#071a25,#030a13);box-shadow:inset 0 0 0 1px #ffe7a51b,0 0 9px #e2ad3b1c}
+.pattern-panel-title{text-align:center;font-size:12px;font-weight:950;letter-spacing:.6px;color:#ffdc83;margin:0 0 7px;text-shadow:0 0 7px #d99c2e55}
+.signal-strip{margin:0;padding:0;border:0}
+.signal-strip-title{display:none}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.signal-item{min-width:0;min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;border:1.2px solid #bd984e;border-radius:7px;background:linear-gradient(145deg,#102236,#050d16)}
+.signal-item b{font-size:7px;line-height:1.15;color:#f4ead0}
+.signal-state{font-size:7px;padding:4px 7px;border-radius:6px}
+.signal-state.wait{color:#e4eaf0;background:linear-gradient(#344457,#172433);border:1px solid #8294a7}
+.signal-state.watch{color:#ffe69a;background:linear-gradient(#70531d,#33250e);border:1px solid #d5a73e}
+.simple-entry{width:100%;min-height:0;height:auto;flex:none;display:flex;flex-direction:column;padding:8px;border:1.8px solid #e1b653;border-radius:13px;background:linear-gradient(155deg,#0b1c2b,#030a13);box-shadow:inset 0 0 0 1px #ffe7a522,0 0 10px #e2ad3b20}
+.entry-head{min-height:24px;flex:none;margin:0 0 7px}
+.entry-head>span{font-size:11px;color:#ffdf91;letter-spacing:.45px}
+.simple-number-grid{width:100%;height:auto;flex:none;min-height:0;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:repeat(6,auto) 42px!important;gap:5px!important}
+.simple-number-grid .num{width:100%;height:40px;min-height:40px;border-radius:8px!important;border:1.4px solid #d7b65f!important;font-size:17px!important;font-weight:950;background:linear-gradient(145deg,#29394a,#060c14)!important;box-shadow:inset 0 0 0 1px #fff2,0 1px 4px #0009!important}
+.simple-number-grid .num.red{background:linear-gradient(145deg,#ed2439,#850b1d)!important;border-color:#f17b81!important}
+.simple-number-grid .num.black{background:linear-gradient(145deg,#202c3a,#050a10)!important;border-color:#d7b65f!important}
+.simple-number-grid .num.zero{background:linear-gradient(145deg,#00c95b,#00632e)!important;border:1.5px solid #91ffae!important}
+.simple-number-grid .undo-cell{grid-row:7!important;grid-column:1/span 3!important;height:42px!important;min-height:42px!important;border:1.7px solid #e5c36d!important;border-radius:9px!important;background:linear-gradient(145deg,#233b52,#06111c)!important;color:#fff!important;font-size:12px!important;font-weight:950!important;letter-spacing:.4px}
+.simple-number-grid .clear-cell{grid-row:7!important;grid-column:4/span 4!important;height:42px!important;min-height:42px!important;border:1.7px solid #ff8d8d!important;border-radius:9px!important;background:linear-gradient(145deg,#e52a37,#7c0817)!important;color:#fff!important;font-size:11px!important;font-weight:950!important;letter-spacing:.25px}
+.entry-foot{padding-top:6px;min-height:18px;font-size:7px;color:#aebdca}
+.simple-footer{display:none}
+.simple-bottom-nav{display:none!important}
+@media(max-width:360px){
+ .simple-main{padding:6px 5px 10px;gap:6px}
+ .simple-stats>div{min-height:43px}
+ .simple-stats small{font-size:7px}
+ .simple-stats b{font-size:14px}
+ .simple-outside-list{gap:3px!important}
+ .simple-outside-list .candidate{grid-template-columns:18px minmax(0,1fr) auto!important;padding:3px!important}
+ .simple-outside-list .candidate .name{font-size:7px!important}
+ .simple-outside-list .candidate .detail{font-size:5px!important}
+ .simple-number-grid{gap:3px!important}
+ .simple-number-grid .num{height:36px;min-height:36px;font-size:15px!important}
+ .simple-number-grid .undo-cell,.simple-number-grid .clear-cell{height:38px!important;min-height:38px!important}
+}
+</style>
+</head>
+<body>
+<header id="homePanel" class="simple-header">
+ <img class="header-banner" src="roulette-header.png" alt="Mukherjee Roulette Predictor – European 0–36">
+ <button id="adminAccessBtn" class="admin-access-btn" type="button" aria-label="Open admin controls">ADMIN</button>
+</header>
+<main class="simple-main">
+ <section class="simple-stats">
+  <div><small>SPINS</small><b id="spins">0</b></div>
+  <div><small>WINS / LOSSES</small><b id="wl">0 / 0</b></div>
+  <div><small>SESSION P/L</small><b id="pl">₹0.00</b></div>
+ </section>
+ <section class="current-entry-box" aria-live="polite">
+  <div class="current-entry-label">LAST ENTERED NUMBER</div>
+  <div class="current-entry-caption" id="currentEntryCaption">Waiting for your first result</div>
+  <div class="current-entry-value" id="currentEntryNumber">—</div>
+ </section>
+
+ <section class="simple-predictions" id="combinedPredictionPanel">
+  <div class="prediction-heading">✦ NEXT SPIN PREDICTION ✦</div>
+  <div class="prediction-columns">
+   <div class="simple-pred-card inside-card">
+    <div class="simple-card-title">TOP 5 INSIDE NUMBERS</div>
+    <div id="topInside" class="simple-inside-list"></div>
+   </div>
+   <div class="simple-pred-card outside-card">
+    <div class="simple-card-title">ALL 12 OUTSIDE BET CATEGORIES</div>
+    <div class="simple-outside-subtitle">TOP 3 RANKED CATEGORIES HIGHLIGHTED</div>
+    <div id="topOutside" class="simple-outside-list"></div>
+   </div>
+  </div>
+  <div class="simple-status" id="simplePredictionStatus">Historical hit counts · 12 / 24 / 36 spins · not odds</div>
+ </section>
+
+ <section class="pattern-panel">
+  <div class="pattern-panel-title">✦ PATTERN SIGNALS ✦</div>
+  <div class="signal-strip">
+   <div id="patternSignals" class="signal-grid">
+    <div class="signal-item"><b>BRACKET GROUP</b><span class="signal-state wait">WAIT</span></div>
+    <div class="signal-item"><b>BRACKET CLOSE / VARIATION</b><span class="signal-state wait">WAIT</span></div>
+    <div class="signal-item"><b>FALSE BREAK / RE-CLOSE</b><span class="signal-state wait">WAIT</span></div>
+    <div class="signal-item"><b>OUTSIDE BREAKOUT</b><span class="signal-state wait">WAIT</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="simple-entry" id="resultPanel">
+  <div class="entry-head">
+   <span>ENTER ROULETTE RESULT</span>
+  </div>
+  <div id="grid" class="simple-number-grid"></div>
+  <div class="entry-foot"><span>Last result: <b id="last">—</b></span><span id="simpleEntryHint">Tap a number to record spin</span></div>
+ </section>
+ <div class="simple-footer">EUROPEAN ROULETTE · 37 NUMBERS INCLUDING ZERO</div>
+</main>
+
+<nav class="simple-bottom-nav">
+ <button class="active" data-target="homePanel"><span>⌂</span>Home</button>
+ <button data-target="betPanel"><span>▣</span>Bets</button>
+ <button data-target="historyPanel"><span>◷</span>History</button>
+ <button data-target="sessionPanel"><span>⚙</span>Settings</button>
+</nav>
+
+<!-- Hidden calculation and secondary-screen nodes retained for the existing app engine. -->
+<div class="engine-support" aria-hidden="true">
+ <span id="balance">₹1,000.00</span>
+ <div id="history"></div><div id="frequency"></div>
+ <div id="red"></div><div id="black"></div><div id="zero"></div><div id="d1"></div><div id="d2"></div><div id="d3"></div><div id="even"></div><div id="odd"></div><div id="high"></div>
+ <div id="redbar"></div><div id="blackbar"></div><div id="zerobar"></div>
+ <div id="foninfo"></div><div id="fonchips"></div><div id="fonhits"></div>
+ <div id="fonBaseRows"></div><div id="outsideAnalysisRows"></div><div id="outsideWindowLabel"></div>
+ <div id="zeroHit"></div><div id="zeroGap"></div>
+ <div id="coverageValue"></div><div id="coverageBar"></div><div id="coverageText"></div>
+ <div id="fonActivation"></div><div id="zeroTracking"></div><div id="combinedSummary"></div>
+ <div id="window12"></div><div id="window12meta"></div><div id="window24"></div><div id="window24meta"></div><div id="window36"></div><div id="window36meta"></div>
+ <div id="outsideBoard"></div><div id="outsideSummary"></div>
+ <div id="outsidePatternRows"></div><div id="outsidePatternSummary"></div>
+ <div id="strategyOutput"></div><button id="analyzeNow"></button>
+ <select id="fonbase"><option value="1">1</option></select>
+ <select id="outsidebet"><option value="red">Red</option></select>
+ <select id="betarea"><option value="inside">Inside</option></select>
+ <select id="fonbetbase"><option value="1">1</option></select>
+ <select id="singlenum"><option value="0">0</option></select>
+ <input id="stake" value="10"><input id="bankroll" value="1000">
+ <div id="balanceReadonly"></div><div id="betstatus"></div><button id="placebet"></button><button id="cancelbet"></button>
+ <div id="betPanel"></div><div id="historyPanel"></div><div id="sessionPanel"></div><button id="csv"></button>
+ <div id="statsPanel"></div><div id="fonPanel"></div><div id="outsidePredictionPanel"></div>
+ <div id="quickMenu"></div><button id="autoRefresh"></button><button id="menuToggle"></button><button id="settingsToggle"></button>
+ <button id="actionPlaceBet"></button><button id="actionSettleBet"></button><button id="actionStats"></button><button id="actionHistory"></button><button id="actionExport"></button>
+ <div id="toast"></div><div id="historyArchive"></div><div id="outsidePatternPanel"></div>
+ <div id="singlewrap"></div><div id="fonwrap"></div><div id="outsidewrap"></div>
+ <div id="strategyPanel"></div>
+</div>
+<script>
+const REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const FON={
+  "1":{name:"FON Base 1",nums:[1,6,10,15,24,29,33],note:"Chapter 1 whiteboard: 1 = 1, 6, 10, 15, 24, 29, 33."},
+  "2":{name:"FON Base 2",nums:[2,7,11,16,20,25,24,29,34],note:"Chapter 1 whiteboard: 2 = 2, 7, 11, 16, 20, 25, 24, 29, 34."},
+  "3":{name:"FON Base 3",nums:[3,8,12,18,21,26,30,35],note:"Chapter 1 whiteboard: 3 = 3, 8, 12, 18, 21, 26, 30, 35."},
+  "12":{name:"FON Base 12",nums:[12,21,26,17],note:"Chapter 1 whiteboard: 12 = 12, 21, 26, 17."},
+  "11":{name:"Real Face 11",nums:[11,16,24,29],note:"Chapter 1 whiteboard: Real Face 11–36; clearly visible RF set: 11, 16, 24, 29."}
+};
+
+// Tutorial examples tracked as dedicated historical groups.
+// This is NOT an asserted FON Base 5 formula.
+const FIVE_ZERO_EXAMPLE_SET=[5,0,10,14];
+const BRACKET_EXAMPLE_SET=[5,12,22,10];
+
+function detectTutorialSequence(seq){
+ const tail=seq.slice(-5), last4=seq.slice(-4);
+ if(last4.length===4 && last4.join("")==="MMMH")
+  return {tag:"BREAKOUT",status:"WATCH",note:"Three misses followed by a hit in the selected group/category."};
+ if(tail.length===5 && (tail.join("")==="HHHMH"||tail.join("")==="MMMHM"))
+  return {tag:"FALSE BREAK / RE-CLOSE",status:"WATCH",note:"A three-outcome run, one interruption, then a return."};
+ if(tail.length===5 && (tail.join("")==="HHMHH"||tail.join("")==="MMHMM"))
+  return {tag:"ONE-CUT REPEAT",status:"WATCH",note:"A pair is interrupted once, then the pair repeats."};
+ if(last4.length===4 && last4[0]!==last4[1]&&last4[1]!==last4[2]&&last4[2]!==last4[3])
+  return {tag:"ALTERNATING COMBO",status:"WATCH",note:"Four alternating hit/miss observations."};
+ if(seq.length>=3 && seq.slice(-3).every(x=>x===seq[seq.length-1]))
+  return {tag:"REPEATING RUN",status:"WATCH",note:"The latest three outcomes match."};
+ return {tag:"NO CLEAR PATTERN",status:"WAIT",note:"No defined sequence matched in the available sample."};
+}
+
+function groupWindowStats(nums){
+ const windows=[12,24,36];
+ const hits=windows.map(w=>spins.slice(0,w).filter(n=>nums.includes(n)).length);
+ return {hits,score:hits[0]*3+hits[1]*2+hits[2],gap:spins.findIndex(n=>nums.includes(n))};
+}
+
+function tutorialPatternAnalysis(){
+ const fiveZero=groupWindowStats(FIVE_ZERO_EXAMPLE_SET);
+ const bracket=groupWindowStats(BRACKET_EXAMPLE_SET);
+ const fiveZeroSeq=spins.slice(0,analysisWindow).reverse().map(n=>FIVE_ZERO_EXAMPLE_SET.includes(n)?"H":"M");
+ const bracketSeq=spins.slice(0,analysisWindow).reverse().map(n=>BRACKET_EXAMPLE_SET.includes(n)?"H":"M");
+ const fiveZeroPattern=detectTutorialSequence(fiveZeroSeq);
+ const bracketPattern=detectTutorialSequence(bracketSeq);
+ const bracketVariation=["ONE-CUT REPEAT","ALTERNATING COMBO","FALSE BREAK / RE-CLOSE"].includes(bracketPattern.tag);
+ const individual={
+  five:{hits:[12,24,36].map(w=>spins.slice(0,w).filter(n=>n===5).length),gap:spins.findIndex(n=>n===5)},
+  zero:{hits:[12,24,36].map(w=>spins.slice(0,w).filter(n=>n===0).length),gap:spins.findIndex(n=>n===0)}
+ };
+ return {fiveZero,bracket,fiveZeroPattern,bracketPattern,bracketVariation,individual};
+}
+
+let spins=JSON.parse(localStorage.getItem("mrp_spins")||"[]"),settlementLog=JSON.parse(localStorage.getItem("mrp_settlements")||"[]"),pl=Number(localStorage.getItem("mrp_pl")||0),wins=Number(localStorage.getItem("mrp_wins")||0),losses=Number(localStorage.getItem("mrp_losses")||0),activeBet=null,analysisWindow=12;
+const $=id=>document.getElementById(id),col=n=>n===0?"zero":REDS.includes(n)?"red":"black";
+function save(){localStorage.setItem("mrp_spins",JSON.stringify(spins));localStorage.setItem("mrp_pl",pl);localStorage.setItem("mrp_wins",wins);localStorage.setItem("mrp_losses",losses);localStorage.setItem("mrp_settlements",JSON.stringify(settlementLog))}
+function group(base){return FON[String(base)].nums}
+function renderFon(){let base=$("fonbase").value,g=group(base),recent=spins.slice(0,12),hits=recent.filter(n=>g.includes(n));$("foninfo").textContent=FON[base].note;$("fonchips").innerHTML=g.map(n=>`<span class="chip ${col(n)}">${n}</span>`).join("");$("fonhits").innerHTML=`Last 12 spins: <b>${recent.length}</b> · FON group hits: <b class="good">${hits.length}</b> · Hit numbers: ${hits.length?hits.join(", "):"None"}`;}
+function render(){let total=spins.length;$("spins").textContent=total;$("pl").textContent=(pl<0?"−":"")+"₹"+Math.abs(pl).toFixed(2);$("pl").style.color=pl>=0?"#54d9a6":"#ff8791";$("wl").textContent=wins+" / "+losses;$("last").textContent=total?spins[0]:"—";$("currentEntryNumber").textContent=total?spins[0]:"—";$("currentEntryNumber").className="current-entry-value"+(total?" "+col(spins[0]):"");$("currentEntryCaption").textContent=total?("Latest recorded result · "+col(spins[0]).toUpperCase()):"Waiting for your first result";$("history").innerHTML=spins.slice(0,30).map(n=>`<span class="ball ${col(n)}">${n}</span>`).join("")||'<span class="muted hint">No spins recorded.</span>';
+let c={red:0,black:0,zero:0,d1:0,d2:0,d3:0,even:0,odd:0,high:0};let freq=Array(37).fill(0);spins.forEach(n=>{c[col(n)]++;freq[n]++;if(n>=1&&n<=12)c.d1++;if(n>=13&&n<=24)c.d2++;if(n>=25)c.d3++;if(n>0&&n%2===0)c.even++;if(n%2===1)c.odd++;if(n>=19)c.high++});Object.keys(c).forEach(k=>$(k).textContent=c[k]);["red","black","zero"].forEach(k=>$(k+"bar").style.width=(total?100*c[k]/total:0)+"%");let top=freq.map((v,n)=>({n,v})).filter(x=>x.v).sort((a,b)=>b.v-a.v||a.n-b.n).slice(0,6);$("frequency").textContent=top.length?"Most recorded: "+top.map(x=>`${x.n} (${x.v})`).join(" · "):"Number frequency appears after spins are entered.";let bal=Number($("bankroll").value||0)+pl;$("balance").textContent="₹"+bal.toFixed(2);renderFon();strategyAnalysis();outsidePredictionBoard();combinedPrediction();renderPatternSignals();renderFonTable();renderOutsideAnalysis();renderOutsidePatterns();updateZeroTracker();$("balanceReadonly").value=$("balance").textContent;$("historyArchive").innerHTML=$("history").innerHTML;save();}
+function settle(n){if(!activeBet)return null;let b=activeBet,won=false,net=0,desc="";if(b.area==="inside"){won=n===b.number;net=won?35*b.stake:-b.stake;desc=`Straight ${b.number}: ${won?"WIN":"LOSS"}.`;}else if(b.area==="fon"){let size=b.nums.length;won=b.nums.includes(n);net=won?(35-(size-1))*b.stake:-(size*b.stake);desc=`FON group ${b.base} (${size} numbers): ${won?"HIT":"MISS"}. Total coverage stake ₹${size*b.stake}.`;}else{let k=b.kind;won=(k==="red"&&REDS.includes(n))||(k==="black"&&n!==0&&!REDS.includes(n))||(k==="odd"&&n%2===1)||(k==="even"&&n!==0&&n%2===0)||(k==="low"&&n>=1&&n<=18)||(k==="high"&&n>=19)||(k==="d1"&&n>=1&&n<=12)||(k==="d2"&&n>=13&&n<=24)||(k==="d3"&&n>=25&&n<=36)||(k==="c1"&&n>0&&n%3===1)||(k==="c2"&&n>0&&n%3===2)||(k==="c3"&&n>0&&n%3===0);net=won?(["d1","d2","d3","c1","c2","c3"].includes(k)?2*b.stake:b.stake):-b.stake;desc=`Outside ${k.toUpperCase()}: ${won?"WIN":"LOSS"}.`;}
+pl+=net;if(won)wins++;else losses++;$("betstatus").innerHTML=`<b>${desc}</b><br>Result: ${n} (${col(n).toUpperCase()}) · Net: <b class="${net>=0?"good":"warn"}">${net>=0?"+":""}₹${net.toFixed(2)}</b>`;activeBet=null;return {net,won};}
+function add(n){let settlement=settle(n);spins.unshift(n);settlementLog.unshift(settlement);render()}
+for(let n=0;n<=36;n++){let b=document.createElement("button");b.className="num "+col(n);b.textContent=n;b.onclick=()=>add(n);$("grid").appendChild(b);let o=document.createElement("option");o.value=n;o.textContent=n;$("singlenum").appendChild(o)}
+let undoCell=document.createElement("button");undoCell.id="undo";undoCell.type="button";undoCell.className="num undo-cell";undoCell.textContent="↶  UNDO";undoCell.setAttribute("aria-label","Undo last entered number");$("grid").appendChild(undoCell);
+let clearCell=document.createElement("button");clearCell.id="clear";clearCell.type="button";clearCell.className="num clear-cell";clearCell.textContent="×  CLEAR SESSION";clearCell.setAttribute("aria-label","Clear all entered roulette results");clearCell.onclick=()=>{if(confirm("Clear spin history and session results?")){spins=[];settlementLog=[];pl=0;wins=0;losses=0;activeBet=null;$("betstatus").textContent="Session cleared.";render()}};$("grid").appendChild(clearCell);
+$("fonbase").onchange=renderFon;$("bankroll").oninput=render;
+$("undo").onclick=()=>{if(spins.length){spins.shift();let entry=settlementLog.shift();if(entry){pl-=entry.net;if(entry.won)wins=Math.max(0,wins-1);else losses=Math.max(0,losses-1)}render()}};
+
+$("csv").onclick=()=>{let data="spin_order,number,color\n"+spins.map((n,i)=>`${spins.length-i},${n},${col(n)}`).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download="mukherjee-roulette-history.csv";a.click();URL.revokeObjectURL(a.href)};
+$("betarea").onchange=()=>{let v=$("betarea").value;$("singlewrap").style.display=v==="inside"?"block":"none";$("fonwrap").style.display=v==="fon"?"block":"none";$("outsidewrap").style.display=v==="outside"?"block":"none";outsidePredictionBoard()};
+$("placebet").onclick=()=>{if(activeBet){$("betstatus").textContent="A bet is already active. Cancel it or enter the next result first.";return}let stake=Number($("stake").value);if(!(stake>0)){alert("Enter a stake greater than zero.");return}let area=$("betarea").value;if(area==="inside")activeBet={area,stake,number:Number($("singlenum").value)};else if(area==="fon"){let base=$("fonbetbase").value;activeBet={area,stake,base,nums:group(base)};}else activeBet={area,stake,kind:$("outsidebet").value};let cost=area==="fon"?activeBet.nums.length*stake:stake;$("betstatus").innerHTML=`<b class="warn">BET READY · NEXT SPIN</b><br>Coverage stake: ₹${cost.toFixed(2)}. Enter the next result to settle.`};
+$("cancelbet").onclick=()=>{activeBet=null;$("betstatus").textContent="Bet cancelled."};
+
+
+const OUTSIDE_CATS=[
+ {key:"even",label:"EVEN",test:n=>n!==0&&n%2===0,odds:"1:1"},
+ {key:"odd",label:"ODD",test:n=>n%2===1,odds:"1:1"},
+ {key:"black",label:"BLACK",test:n=>n!==0&&!REDS.includes(n),odds:"1:1"},
+ {key:"red",label:"RED",test:n=>REDS.includes(n),odds:"1:1"},
+ {key:"low",label:"LOW · 1–18",test:n=>n>=1&&n<=18,odds:"1:1"},
+ {key:"high",label:"HIGH · 19–36",test:n=>n>=19&&n<=36,odds:"1:1"},
+ {key:"d1",label:"1ST DOZEN · 1–12",test:n=>n>=1&&n<=12,odds:"2:1"},
+ {key:"d2",label:"2ND DOZEN · 13–24",test:n=>n>=13&&n<=24,odds:"2:1"},
+ {key:"d3",label:"3RD DOZEN · 25–36",test:n=>n>=25&&n<=36,odds:"2:1"},
+ {key:"c1",label:"COLUMN 1",test:n=>n>0&&n%3===1,odds:"2:1"},
+ {key:"c2",label:"COLUMN 2",test:n=>n>0&&n%3===2,odds:"2:1"},
+ {key:"c3",label:"COLUMN 3",test:n=>n>0&&n%3===0,odds:"2:1"}
+];
+function outsidePredictionBoard(){
+ const recent=spins.slice(0,analysisWindow), all=spins;
+ const cards=OUTSIDE_CATS.map(c=>{
+  const hits=recent.filter(c.test).length, totalHits=all.filter(c.test).length;
+  const last=all.findIndex(c.test);
+  return {...c,hits,totalHits,last};
+ });
+ $("outsideBoard").innerHTML=cards.map(c=>`<button class="outside-card ${$("outsidebet").value===c.key&&$("betarea").value==="outside"?"active":""}" data-outside="${c.key}"><span class="cat">${c.label}</span><span class="meta"><span class="count">${c.hits}/${recent.length}</span> recent hits · ${c.totalHits}/${all.length} session<br>Standard payout ${c.odds}</span></button>`).join("");
+ $("outsideBoard").querySelectorAll("[data-outside]").forEach(btn=>btn.onclick=()=>{
+  $("betarea").value="outside";$("betarea").dispatchEvent(new Event("change"));
+  $("outsidebet").value=btn.dataset.outside;outsidePredictionBoard();
+  $("betstatus").textContent=`${OUTSIDE_CATS.find(c=>c.key===btn.dataset.outside).label} selected. Set stake and place the bet before entering the next result.`;
+ });
+ if(!recent.length){$("outsideSummary").textContent="No results recorded yet. Enter spins to populate the board.";return;}
+ const ranked=cards.slice().sort((a,b)=>b.hits-a.hits||a.label.localeCompare(b.label));
+ const top=ranked[0], zeroCount=recent.filter(n=>n===0).length;
+ $("outsideSummary").innerHTML=`<b>Recent observation · last ${recent.length} spins</b><br>Most frequent category in this sample: <b class="warn">${top.label}</b> (${top.hits}/${recent.length}).<br>Zero results: <b>${zeroCount}</b> · Zero loses on these standard outside bets.<br><span class="warn">No next-spin edge is established. Each spin is independent; the board reports past hits, not a guaranteed prediction.</span>`;
+}
+
+
+function combinedPrediction(){
+ const tutorial=tutorialPatternAnalysis();
+ const windows=[12,24,36], countsByWindow=windows.map(w=>spins.slice(0,w));
+ windows.forEach((w,i)=>{
+  const available=countsByWindow[i].length;
+  $("window"+w).textContent=available+"/"+w;
+  $("window"+w+"meta").textContent=available+" available";
+ });
+ const sample=Math.min(spins.length,36),coverage=Math.round(sample/36*100);
+ $("simplePredictionStatus").textContent=spins.length?`Based on ${Math.min(spins.length,36)} recorded spins · Historical ranking only, not guaranteed odds.`:"Waiting for spin history · Enter results below to populate predictions.";
+ $("coverageValue").textContent=coverage+"%";
+ $("coverageBar").style.width=coverage+"%";
+ $("coverageText").textContent=`${sample} of 36 recent spins available. This is data coverage only; it is NOT confidence that a prediction will win.`;
+ const baseRows=Object.entries(FON).map(([base,g])=>{
+  const hits=windows.map(w=>spins.slice(0,w).filter(n=>g.nums.includes(n)).length);
+  const score=hits[0]*3+hits[1]*2+hits[2];
+  return {base,name:g.name,nums:g.nums,hits,score};
+ });
+ const active=baseRows.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.base).localeCompare(String(b.base)));
+ $("fonActivation").innerHTML="<b>FON BASE ACTIVATION · 12 / 24 / 36</b><br>"+(active.length?active.map(x=>`${x.name}: ${x.hits.join(" / ")} hits · ${x.score} pts`).join("<br>"):"No FON group hits in available history.")+
+ `<br><span class="hint">Active means a group has appeared in recorded results; it does not imply a higher chance on the next spin.</span>`;
+ const groupScore={};
+ baseRows.forEach(row=>{row.nums.forEach(n=>{groupScore[n]=(groupScore[n]||0)+row.score;});});
+ FIVE_ZERO_EXAMPLE_SET.forEach(n=>{groupScore[n]=(groupScore[n]||0)+tutorial.fiveZero.score;});
+ BRACKET_EXAMPLE_SET.forEach(n=>{groupScore[n]=(groupScore[n]||0)+tutorial.bracket.score;});
+ if(tutorial.bracketVariation) BRACKET_EXAMPLE_SET.forEach(n=>{groupScore[n]=(groupScore[n]||0)+2;});
+ const numberRows=Array.from({length:37},(_,n)=>{
+  const hits=windows.map(w=>spins.slice(0,w).filter(x=>x===n).length);
+  const fscore=hits[0]*3+hits[1]*2+hits[2];
+  const activation=groupScore[n]||0;
+  return {n,hits,activation,score:fscore+activation,bases:baseRows.filter(g=>g.nums.includes(n)).map(g=>g.base)};
+ }).sort((a,b)=>b.score-a.score||b.hits[0]-a.hits[0]||a.n-b.n).slice(0,5);
+ $("topInside").innerHTML=numberRows.map((x,i)=>{
+  const groups=[FIVE_ZERO_EXAMPLE_SET.includes(x.n)?"5/Zero":null,BRACKET_EXAMPLE_SET.includes(x.n)?"Bracket":null].filter(Boolean);
+  const tags=[x.bases.length?"FON "+x.bases.join("/"):"",groups.join(" + ")].filter(Boolean).join(" · ");
+  return `<div class="candidate"><span class="rank">#${i+1}</span><span class="ball ${col(x.n)}">${x.n}</span><span><span class="name">Number ${x.n}</span><div class="detail">${tags||"Frequency"} · hits 12/24/36: ${x.hits.join("/")}</div></span><span class="score">${x.score} pts</span></div>`;
+ }).join("");
+ const outsideRows=OUTSIDE_CATS.map(c=>{
+  const hits=windows.map(w=>spins.slice(0,w).filter(c.test).length);
+  const pattern=outsidePatternFor(c);
+  const patternBonus=pattern.status==="WATCH"?(pattern.tag==="BREAKOUT"?2:1):0;
+  return {key:c.key,label:c.label,hits,pattern,score:hits[0]*3+hits[1]*2+hits[2]+patternBonus};
+ }).sort((a,b)=>b.score-a.score||b.hits[0]-a.hits[0]||a.label.localeCompare(b.label));
+ $("topOutside").innerHTML=outsideRows.map((x,i)=>`<div class="candidate ${i<3?"top-three":""}"><span class="rank">#${i+1}</span><span></span><span><span class="name">${x.label}</span><div class="detail">${x.pattern.status==="WATCH"?x.pattern.tag+" · ":""}12/24/36 hits ${x.hits.join("/")}</div></span><span class="score">${x.score} pts</span></div>`).join("");
+ const zeros=windows.map(w=>spins.slice(0,w).filter(n=>n===0).length);
+ const totalZero=spins.filter(n=>n===0).length;
+ $("zeroTracking").innerHTML=`<b>ZERO TRACKING</b><br>Last 12 / 24 / 36: ${zeros.join(" / ")} · Full session: ${totalZero} zero results out of ${spins.length} spins.`+
+ `<br><span class="hint">Zero is included among the 37 inside-number candidates. It loses on standard red/black, odd/even, low/high, dozen and column bets.</span>`;
+ $("strategyOutput").innerHTML=`<b>ADVANCED TUTORIAL PATTERN ENGINE</b><br>`+
+ `5/Zero example set {${FIVE_ZERO_EXAMPLE_SET.join(", ")}} · hits 12/24/36: ${tutorial.fiveZero.hits.join("/")} · ${tutorial.fiveZeroPattern.tag}<br>`+
+ `Bracket example set {${BRACKET_EXAMPLE_SET.join(", ")}} · hits 12/24/36: ${tutorial.bracket.hits.join("/")} · ${tutorial.bracketPattern.tag}<br>`+
+ `Bracket variation: ${tutorial.bracketVariation?"WATCH":"WAIT"} · Number 5 hits ${tutorial.individual.five.hits.join("/")} · Zero hits ${tutorial.individual.zero.hits.join("/")}<br>`+
+ `<span class="warn">These are operational historical pattern trackers based on visible tutorial examples; they do not establish next-spin odds.</span>`;
+ $("combinedSummary").innerHTML=spins.length
+  ? `<b>Combined historical ranking refreshed.</b><br>Top inside candidate: ${numberRows[0].n} (${numberRows[0].score} ranking points). Top outside category: ${outsideRows[0].label} (${outsideRows[0].score} ranking points).<br><span class="warn">NO CLEAR ADVANTAGE · A fair European wheel gives every pocket 1/37 chance on each spin; past outcomes do not change that.</span>`
+  : "No spins recorded. Add results to populate the 12/24/36 windows, rankings, FON activation and zero tracking.";
+}
+
+function strategyAnalysis(){
+ const recent=spins.slice(0,12);
+ if(!recent.length){$("strategyOutput").textContent="Enter at least one result to activate the FON combination analysis.";return;}
+ const rows=Object.entries(FON).map(([base,g])=>({base,name:g.name,nums:g.nums,hits:recent.filter(n=>g.nums.includes(n)).length,last:recent.findIndex(n=>g.nums.includes(n))})).sort((a,b)=>b.hits-a.hits||(a.last<0?99:a.last)-(b.last<0?99:b.last));
+ const active=rows.filter(x=>x.hits>0).slice(0,3);
+ const red=recent.filter(n=>REDS.includes(n)).length,black=recent.filter(n=>n!==0&&!REDS.includes(n)).length,zero=recent.filter(n=>n===0).length;
+ const odd=recent.filter(n=>n%2===1).length,even=recent.filter(n=>n!==0&&n%2===0).length;
+ const high=recent.filter(n=>n>=19).length,low=recent.filter(n=>n>=1&&n<=18).length;
+ const lines=active.length?active.map(x=>`Base ${x.base}: ${x.hits} hits in last ${recent.length} · group {${x.nums.join(", ")}}`).join("<br>"):"No listed FON group hit in the recent sample.";
+ $("strategyOutput").innerHTML=`<b>FON combination ranking · last ${recent.length} spins</b><br>${lines}<hr style="border-color:#2a405d;border-width:1px 0 0;margin:8px 0"><b>Outside outcome counts</b><br>Red ${red} · Black ${black} · Zero ${zero}<br>Odd ${odd} · Even ${even} · Low ${low} · High ${high}<br><span class="warn">Assessment: NO CLEAR ADVANTAGE. These counts rank past observations only; they do not increase the next-spin odds.</span>`;
+}
+$("analyzeNow").onclick=strategyAnalysis;
+
+
+
+
+function outsidePatternFor(category){
+ const seq=spins.slice(0,analysisWindow).reverse().map(n=>category.test(n)?"H":"M");
+ return {seq,...detectTutorialSequence(seq)};
+}
+function renderPatternSignals(){
+ const tutorial=tutorialPatternAnalysis();
+ const outside=OUTSIDE_CATS.map(c=>({label:c.label,...outsidePatternFor(c)}));
+ const falseBreaks=outside.filter(x=>x.tag==="FALSE BREAK / RE-CLOSE");
+ const breakouts=outside.filter(x=>x.tag==="BREAKOUT");
+ const bracketActive=tutorial.bracket.hits[0]>0;
+ const bracketCloseTags=["REPEATING RUN","ONE-CUT REPEAT","FALSE BREAK / RE-CLOSE"];
+ const bracketClose=bracketCloseTags.includes(tutorial.bracketPattern.tag);
+ const signals=[
+  {label:"BRACKET GROUP",status:bracketActive?"WATCH":"WAIT",detail:`{${BRACKET_EXAMPLE_SET.join(", ")}} · ${tutorial.bracket.hits[0]}/${tutorial.bracket.hits[1]}/${tutorial.bracket.hits[2]} hits`},
+  {label:"BRACKET CLOSE / VARIATION",status:(bracketClose||tutorial.bracketVariation)?"WATCH":"WAIT",detail:bracketClose?tutorial.bracketPattern.tag:(tutorial.bracketVariation?"Variation sequence matched":"No bracket-close sequence matched")},
+  {label:"FALSE BREAK / RE-CLOSE",status:falseBreaks.length?"WATCH":"WAIT",detail:falseBreaks.length?falseBreaks.slice(0,2).map(x=>x.label).join(", "):"No matching outside sequence"},
+  {label:"OUTSIDE BREAKOUT",status:breakouts.length?"WATCH":"WAIT",detail:breakouts.length?breakouts.slice(0,2).map(x=>x.label).join(", "):"No outside category breakout matched"}
+ ];
+ $("patternSignals").innerHTML=signals.map(s=>`<div class="signal-item ${s.status==="WATCH"?"watch":""}"><b>${s.label}<small>${s.detail}</small></b><span class="signal-state ${s.status.toLowerCase()}">${s.status}</span></div>`).join("");
+}
+function renderOutsidePatterns(){
+ const rows=OUTSIDE_CATS.map(c=>{
+  const p=outsidePatternFor(c);
+  const label=p.seq.slice(-8).map(x=>`<span class="pattern-dot ${x==="H"?"hit":"miss"}">${x}</span>`).join("");
+  return `<div class="pattern-card ${p.status==="WATCH"?"watch":""}"><div class="pattern-head"><span>${c.label}</span><span class="pattern-state">${p.status}</span></div><div class="pattern-seq">${label||'<span class="hint">No spins</span>'}</div><div class="pattern-note"><b>${p.tag}</b><br>${p.note}</div></div>`;
+ }).join("");
+ $("outsidePatternRows").innerHTML=rows;
+ const detected=OUTSIDE_CATS.map(c=>({label:c.label,...outsidePatternFor(c)})).filter(x=>x.status==="WATCH");
+ $("outsidePatternSummary").innerHTML=detected.length
+  ? `<b>${detected.length} category pattern(s) observed:</b> ${detected.map(x=>x.label+" — "+x.tag).join(" · ")}<br><span class="warn">WATCH means a historical sequence matched the rule; it is not a prediction of the next result.</span>`
+  : `No defined tutorial-pattern sequence detected in the available recent history. <span class="warn">WAIT.</span>`;
+}
+
+function renderFonTable(){
+ const rows=Object.entries(FON);
+ $("fonBaseRows").innerHTML=rows.map(([base,g])=>{
+  const hits=spins.slice(0,12).filter(n=>g.nums.includes(n)).length;
+  return `<div class="fon-row"><b>${base==="11"?"Real Face 11":"Base "+base}</b><span>${g.nums.join(" · ")}</span><strong class="${hits>=3?"hit-high":hits>0?"hit-mid":""}">${hits}</strong></div>`;
+ }).join("");
+}
+function renderOutsideAnalysis(){
+ const items=OUTSIDE_CATS.map(c=>({label:c.label, hits:spins.slice(0,analysisWindow).filter(c.test).length}));
+ $("outsideAnalysisRows").innerHTML=items.map(x=>`<div class="outside-stat"><span>${x.label.replace(" · "," ")}</span><b>${x.hits}</b></div>`).join("");
+ $("outsideWindowLabel").textContent=`HITS / ${analysisWindow}`;
+ document.querySelectorAll("[data-window]").forEach(b=>b.classList.toggle("chosen",Number(b.dataset.window)===analysisWindow));
+}
+function updateZeroTracker(){
+ const recent=spins.slice(0,analysisWindow), hits=recent.filter(n=>n===0).length;
+ const gap=spins.findIndex(n=>n===0);
+ $("zeroHit").textContent=`Hits: ${hits}`;
+ $("zeroGap").textContent=`Gap: ${gap<0?"—":gap}`;
+}
+document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>{
+ analysisWindow=Number(b.dataset.window);renderOutsideAnalysis();outsidePredictionBoard();renderOutsidePatterns();updateZeroTracker();
+}));
+$("autoRefresh").onclick=()=>{
+ render();$("autoRefresh").classList.add("chosen");
+ $("autoRefresh").textContent="✓ Auto";
+ $("toast").textContent="Analysis refreshed automatically from recorded spins.";
+};
+$("menuToggle").onclick=()=>{$("quickMenu").classList.toggle("open")};
+$("settingsToggle").onclick=()=>{$("quickMenu").classList.remove("open");$("sessionPanel").scrollIntoView({behavior:"smooth",block:"start"});};
+$("quickMenu").querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
+ $("quickMenu").classList.remove("open");$(b.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("actionPlaceBet").onclick=()=>{$("betPanel").scrollIntoView({behavior:"smooth",block:"start"});$("betarea").focus();};
+$("actionSettleBet").onclick=()=>{$("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});$("toast").textContent=activeBet?"Tap the next result to settle your active bet.":"No active bet. Place a bet first.";};
+$("actionStats").onclick=()=>{$("statsPanel").scrollIntoView({behavior:"smooth",block:"start"});};
+$("actionHistory").onclick=()=>{$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});};
+$("actionExport").onclick=()=>$("csv").click();
+
+document.querySelectorAll(".bottom-nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const target=document.getElementById(btn.dataset.target);
+  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.toggle("active",x===btn));
+ });
+});
+
+render();strategyAnalysis();combinedPrediction();renderFonTable();renderOutsideAnalysis();renderOutsidePatterns();updateZeroTracker();
+</script>
+
+<div id="authOverlay" class="auth-overlay" role="dialog" aria-modal="true" aria-label="App PIN security">
+ <div class="auth-card">
+  <div class="auth-brand">MUKHERJEE ROULETTE</div>
+  <div class="auth-sub">OFFLINE ADMIN & USER ACCESS SECURITY</div>
+  <div id="authContent"></div>
+ </div>
+</div>
+
+
+<script>
+(function(){
+ "use strict";
+ const PROFILE_KEY="mrp_offline_pin_profile_v1";
+ const $id=id=>document.getElementById(id);
+ const overlay=$id("authOverlay"), content=$id("authContent");
+ let currentProfile=null, isUnlocked=false;
+ const validPin=p=>/^[0-9]{6,12}$/.test(String(p||""));
+ function msg(s){const el=$id("authMsg");if(el)el.textContent=s||"";}
+ function show(html){content.innerHTML=html;overlay.classList.add("open");}
+ function hide(){overlay.classList.remove("open");}
+ function enc(buf){return Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+ function randomSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return enc(a);}
+ async function hashPin(pin,salt){
+  if(!window.crypto||!crypto.subtle) throw new Error("Secure offline PIN hashing is unavailable in this Android WebView. Please update Android System WebView.");
+  const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new Uint8Array(salt.match(/.{2}/g).map(x=>parseInt(x,16))),iterations:120000,hash:"SHA-256"},material,256);
+  return enc(bits);
+ }
+ async function makeCredential(pin){const salt=randomSalt();return {salt,hash:await hashPin(pin,salt)};}
+ async function verify(pin,cred){if(!cred||!cred.salt||!cred.hash)return false;return (await hashPin(pin,cred.salt))===cred.hash;}
+ function readProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");return p&&p.version===1&&p.admin&&p.user?p:null;}catch(e){return null;}}
+ function saveProfile(p){localStorage.setItem(PROFILE_KEY,JSON.stringify(p));currentProfile=p;}
+ function setupScreen(){
+  show(`<div class="auth-title">FIRST-TIME OWNER SETUP</div>
+   <div class="auth-note">Create your private Admin PIN and the User Access PIN. Use different PINs. PINs must contain 6–12 digits. This setup is stored on this device.</div>
+   <label class="auth-label" for="setupAdmin">NEW ADMIN PIN (PRIVATE)</label><input class="auth-input" id="setupAdmin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="6–12 digits">
+   <label class="auth-label" for="setupAdmin2">CONFIRM ADMIN PIN</label><input class="auth-input" id="setupAdmin2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Repeat Admin PIN">
+   <label class="auth-label" for="setupUser">USER ACCESS PIN (SHARE WITH USERS)</label><input class="auth-input" id="setupUser" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="6–12 digits">
+   <label class="auth-label" for="setupUser2">CONFIRM USER PIN</label><input class="auth-input" id="setupUser2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Repeat User PIN">
+   <button class="auth-btn" id="saveSetup">SAVE PINS & OPEN APP</button>
+   <div class="auth-msg" id="authMsg"></div>
+   <div class="auth-divider"></div>
+   <div class="auth-title">ALREADY HAVE AN OWNER PROFILE?</div>
+   <div class="auth-note">The owner can export an offline profile from Admin Controls. Paste that profile here on a new phone, then enter the User Access PIN supplied by the owner.</div>
+   <textarea class="auth-textarea" id="importProfileText" placeholder="Paste owner profile JSON here"></textarea>
+   <button class="auth-btn secondary" id="importProfileBtn">IMPORT OWNER PROFILE</button>
+   <div class="auth-small">If you are setting up the owner's phone for the first time, create the two PINs above, then export the owner profile from Admin Controls to provision other installations.</div>`);
+  $id("importProfileBtn").onclick=()=>{
+   try{
+    const p=JSON.parse($id("importProfileText").value);
+    if(!p||p.version!==1||!p.admin||!p.user||!p.admin.salt||!p.admin.hash||!p.user.salt||!p.user.hash)throw new Error("Invalid owner profile.");
+    saveProfile(p);currentProfile=p;loginScreen();
+   }catch(e){msg(e.message||"Could not import owner profile.");}
+  };
+  $id("saveSetup").onclick=async()=>{
+   const a=$id("setupAdmin").value,a2=$id("setupAdmin2").value,u=$id("setupUser").value,u2=$id("setupUser2").value;
+   if(!validPin(a)||!validPin(u)){msg("Both PINs must be 6–12 digits.");return;}
+   if(a!==a2||u!==u2){msg("The confirmation PINs do not match.");return;}
+   if(a===u){msg("Admin PIN and User PIN must be different.");return;}
+   try{const profile={version:1,createdAt:new Date().toISOString(),admin:await makeCredential(a),user:await makeCredential(u)};
+    saveProfile(profile);isUnlocked=true;hide();showAdminNotice("PIN setup completed. Keep your Admin PIN private.");}
+   catch(e){msg(e.message||"Could not save PINs.");}
+  };
+ }
+ function loginScreen(){
+  show(`<div class="auth-title">APP LOCKED</div>
+   <div class="auth-note">Enter the User Access PIN provided by the app owner to open the predictor.</div>
+   <label class="auth-label" for="loginPin">USER ACCESS PIN</label><input class="auth-input" id="loginPin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" placeholder="Enter 6–12 digit PIN">
+   <button class="auth-btn" id="unlockApp">UNLOCK APP</button>
+   <div class="auth-msg" id="authMsg"></div>
+   <div class="auth-divider"></div>
+   <div class="auth-small">If you are the owner, use Admin controls after unlocking. For a fresh installation, complete the first-time setup on that device.</div>`);
+  $id("unlockApp").onclick=async()=>{
+   const pin=$id("loginPin").value;
+   try{if(await verify(pin,currentProfile.user)){isUnlocked=true;hide();}else msg("Incorrect User Access PIN.");}
+   catch(e){msg(e.message||"PIN verification failed.");}
+  };
+  $id("loginPin").addEventListener("keydown",e=>{if(e.key==="Enter")$id("unlockApp").click();});
+ }
+ function showAdminNotice(text){
+  const t=$id("toast");if(t)t.textContent=text;
+ }
+ function adminLogin(){
+  show(`<div class="auth-title">ADMIN AUTHENTICATION</div>
+   <div class="auth-note">Enter the private Admin PIN to manage access settings.</div>
+   <label class="auth-label" for="adminLoginPin">ADMIN PIN</label><input class="auth-input" id="adminLoginPin" type="password" inputmode="numeric" maxlength="12" placeholder="Enter Admin PIN">
+   <div class="auth-row"><button class="auth-btn secondary" id="adminCancel">CANCEL</button><button class="auth-btn" id="adminVerify">CONTINUE</button></div>
+   <div class="auth-msg" id="authMsg"></div>`);
+  $id("adminCancel").onclick=()=>hide();
+  $id("adminVerify").onclick=async()=>{
+   try{if(await verify($id("adminLoginPin").value,currentProfile.admin))adminPanel();else msg("Incorrect Admin PIN.");}
+   catch(e){msg(e.message||"Admin verification failed.");}
+  };
+ }
+ function adminPanel(){
+  show(`<div class="auth-title">ADMIN CONTROL PANEL</div>
+   <div class="auth-note">Change either PIN. Changes apply to this installation only. The app will ask for the User PIN again after you lock it.</div>
+   <label class="auth-label" for="newAdmin">NEW ADMIN PIN (OPTIONAL)</label><input class="auth-input" id="newAdmin" type="password" inputmode="numeric" maxlength="12" placeholder="Leave blank to keep current">
+   <label class="auth-label" for="newAdmin2">CONFIRM NEW ADMIN PIN</label><input class="auth-input" id="newAdmin2" type="password" inputmode="numeric" maxlength="12" placeholder="Repeat new Admin PIN">
+   <label class="auth-label" for="newUser">NEW USER ACCESS PIN (OPTIONAL)</label><input class="auth-input" id="newUser" type="password" inputmode="numeric" maxlength="12" placeholder="Leave blank to keep current">
+   <label class="auth-label" for="newUser2">CONFIRM NEW USER PIN</label><input class="auth-input" id="newUser2" type="password" inputmode="numeric" maxlength="12" placeholder="Repeat new User PIN">
+   <button class="auth-btn" id="saveChanges">SAVE PIN CHANGES</button>
+   <div class="auth-row"><button class="auth-btn secondary" id="exportProfile">EXPORT OWNER PROFILE</button><button class="auth-btn secondary" id="lockNow">LOCK APP</button></div>
+   <button class="auth-btn secondary" id="closeAdmin">CLOSE ADMIN</button>
+   <div class="auth-msg" id="authMsg"></div>
+   <textarea class="auth-textarea" id="ownerProfileOutput" readonly placeholder="Tap Export Owner Profile to create a shareable profile"></textarea>
+   <button class="auth-btn secondary" id="copyProfile">COPY PROFILE TEXT</button>
+   <div class="auth-divider"></div>
+   <div class="auth-small">Share this profile with a fresh installation, together with the User Access PIN. Updating the profile on other phones requires importing the new profile there. Clearing app data removes the local PIN setup. This is an app-level offline lock, not tamper-proof DRM.</div>`);
+  $id("closeAdmin").onclick=()=>{if(isUnlocked)hide();else loginScreen();};
+  $id("exportProfile").onclick=()=>{
+   $id("ownerProfileOutput").value=JSON.stringify(currentProfile);
+   msg("Owner profile created. Copy and share it securely with authorised installations.");
+  };
+  $id("copyProfile").onclick=()=>{
+   const box=$id("ownerProfileOutput");box.focus();box.select();
+   try{document.execCommand("copy");msg("Profile text copied. Share it only with authorised users.");}
+   catch(e){msg("Select and copy the profile text manually.");}
+  };
+  $id("lockNow").onclick=()=>{isUnlocked=false;loginScreen();};
+  $id("saveChanges").onclick=async()=>{
+   const na=$id("newAdmin").value,na2=$id("newAdmin2").value,nu=$id("newUser").value,nu2=$id("newUser2").value;
+   if(!na&&!nu){msg("Enter a new Admin PIN or User PIN.");return;}
+   if(na&&(!validPin(na)||na!==na2)){msg("New Admin PIN must be 6–12 digits and match confirmation.");return;}
+   if(nu&&(!validPin(nu)||nu!==nu2)){msg("New User PIN must be 6–12 digits and match confirmation.");return;}
+   if(na&&nu&&na===nu){msg("Admin PIN and User PIN must be different.");return;}
+   try{
+    if(na)currentProfile.admin=await makeCredential(na);
+    if(nu)currentProfile.user=await makeCredential(nu);
+    currentProfile.updatedAt=new Date().toISOString();saveProfile(currentProfile);
+    isUnlocked=true;show(`<div class="auth-title">PIN CHANGES SAVED</div><div class="auth-note">Your new PIN settings are saved on this device. Keep the Admin PIN private.</div><button class="auth-btn" id="backAdmin">RETURN TO ADMIN</button>`);
+    $id("backAdmin").onclick=adminPanel;
+   }catch(e){msg(e.message||"Could not update PINs.");}
+  };
+ }
+ $id("adminAccessBtn").addEventListener("click",adminLogin);
+ // Require the User Access PIN on every fresh app launch.
+ currentProfile=readProfile();
+ if(currentProfile)loginScreen();else setupScreen();
+})();
+</script>
+
+</body></html>
